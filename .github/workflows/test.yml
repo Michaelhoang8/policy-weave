@@ -1,25 +1,68 @@
-name: Tests
+name: Policy review
 on: [push, pull_request]
 permissions:
   contents: read
 jobs:
   verify:
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 5
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest]
-        python: ['3.11', '3.13']
+        os: [ubuntu-24.04, windows-2025]
     env:
       PYTHONUTF8: '1'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: ${{ matrix.python }}
+          python-version: '3.13'
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '24'
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.27.4'
+      - run: python -m pip install ruff==0.14.6
+      - run: python scripts/bootstrap.py
+      - run: go test ./...
       - run: python -m unittest discover -s tests -v
+      - run: python scripts/verify_sources.py
+      - run: python scripts/verify_rules.py --cases 480
+      - run: python -m ruff check weave scripts tests/test_plan_review.py tests/test_review_service.py tests/test_build_contract.py
+      - run: npm ci --prefix web
+      - run: npm --prefix web run check
+      - run: npm --prefix web run build
       - run: npm run check
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rule-oracle-${{ matrix.os }}
+          path: evidence/rule-oracle.json
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.27.4'
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python scripts/bootstrap.py
+      - run: npm ci --prefix web
+      - run: npm --prefix web run build
+      - run: python -m playwright install --with-deps chromium
+      - run: python scripts/browser_checks.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actual-browser-workflows
+          path: evidence/browser-ci

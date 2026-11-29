@@ -1,3 +1,5 @@
+@font-face { font-family: SUSE; src: url('/fonts/suse.ttf') format('truetype'); font-weight: 100 800; font-display: swap; }
+@font-face { font-family: 'Azeret Mono'; src: url('/fonts/azeretmono.ttf') format('truetype'); font-weight: 100 900; font-display: swap; }
 :root {
   font-family: Arial, sans-serif;
   background: #faf8f3;
@@ -403,3 +405,24 @@ td button {
     transition: background 0.15s;
   }
 }
+
+/* The preserved ABAC workflow shares the locally bundled dark typography. */
+:root { color-scheme: dark; font-family: SUSE, sans-serif; font-size: 16px; background: #0b1420; color: #dce8f3; --line: #32465a; --muted: #a5b8ca; }
+.app-nav { background: #101e2d; }
+h1,h2,h3,button,input,select,label,summary { font-family: SUSE, sans-serif; }
+h1 { font-size: 22px; } h2 { font-size: 18px; } h3 { font-size: 16px; }
+button,input,select,textarea,.file { font-size: 14px; color: #dce8f3; background: #132333; border-color: #4c647a; }
+label { font-size: 14px; } label input,label select { color: #dce8f3; }
+textarea,#draft { background: #101c2a; color: #dce8f3; font-family: 'Azeret Mono', monospace; font-size: 14px; }
+header,td code,#decision-word { font-family: 'Azeret Mono', monospace; }
+header,.eyebrow,.muted,.principles p,.result-note,summary .badge,td button,th { font-size: 12px; }
+summary,details p,table,#status { font-size: 14px; }
+#status { color: #b8d9ea; }
+.primary { background: #a6dced; border-color: #a6dced; color: #132333; }
+.primary:hover { background: #c1eaf6; }
+button:hover { background: #263c50; }
+.nav.active { color: #bce9f4; border-bottom-color: #a6dced !important; }
+.badge.matched,.changed { background: #342e24; color: #f3cc92; }
+.decision-card { border-left-color: #a2d4bc; } .decision-card.deny { border-left-color: #f0a28a; }
+#decision-word { color: #a2d4bc; } .deny #decision-word { color: #f0a28a; }
+:focus-visible,.file:focus-within { outline: 3px solid #efc27e; outline-offset: 3px; }

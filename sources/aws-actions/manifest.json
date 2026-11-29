@@ -1,0 +1,21 @@
+{
+  "repository": "https://github.com/aws-actions/configure-aws-credentials",
+  "commit": "4301ae5f0fe2aedb2a2daf8468f1ae9df53bbf06",
+  "retrieved_utc": "2026-11-29T21:08:15.903067+00:00",
+  "files": [
+    {
+      "path": "sources/aws-actions/README.md",
+      "source_path": "README.md",
+      "url": "https://raw.githubusercontent.com/aws-actions/configure-aws-credentials/4301ae5f0fe2aedb2a2daf8468f1ae9df53bbf06/README.md",
+      "bytes": 50192,
+      "sha256": "cf56feb59e577067974b1be9ab14372e13a0cd91cd85efb6d9d83c858e4e0572"
+    },
+    {
+      "path": "sources/aws-actions/LICENSE",
+      "source_path": "LICENSE",
+      "url": "https://raw.githubusercontent.com/aws-actions/configure-aws-credentials/4301ae5f0fe2aedb2a2daf8468f1ae9df53bbf06/LICENSE",
+      "bytes": 1083,
+      "sha256": "8c29a3cb58a502f0a7428fb1f4c893cb3db12887d98073eb853a6f96c9f72086"
+    }
+  ]
+}

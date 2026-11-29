@@ -11,6 +11,7 @@ from store import Store, Conflict, Missing, Integrity
 
 ROOT = Path(__file__).resolve().parent
 ASSETS = {'/': ('index.html','text/html'), '/app.js': ('app.js','text/javascript'), '/style.css': ('style.css','text/css')}
+ASSETS.update({'/fonts/suse.ttf': ('web/public/fonts/suse.ttf','font/ttf'), '/fonts/azeretmono.ttf': ('web/public/fonts/azeretmono.ttf','font/ttf')})
 
 
 def object_pairs(pairs):
@@ -112,10 +113,15 @@ def make_server(path,port=0):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--port',type=int,default=8000)
+    parser.add_argument('--port',type=int,default=8907)
     parser.add_argument('--db',default=str(ROOT/'data/policies.sqlite3'))
+    parser.add_argument('--legacy',action='store_true',help='Serve only the preserved ABAC laboratory.')
     args=parser.parse_args()
-    server=make_server(args.db,args.port)
+    if args.legacy:
+        server=make_server(args.db,args.port)
+    else:
+        from weave.server import make_server as make_review_server
+        server=make_review_server(args.db,args.port)
     print(f'Policy Weave: http://127.0.0.1:{server.server_port}',flush=True)
     try:
         server.serve_forever()

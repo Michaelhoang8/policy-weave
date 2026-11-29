@@ -1,0 +1,31 @@
+{
+  "repository": "https://github.com/google/fonts",
+  "revision": "5026800714d07231937d92eb4cceabf06e05d74e",
+  "license": "SIL Open Font License 1.1",
+  "files": [
+    {
+      "path": "web/public/fonts/suse-OFL.txt",
+      "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/suse/OFL.txt",
+      "sha256": "d5d12664886d0311d55bf6e9dd0c711c1d0eb26a131d99c04bf34d9f96529f64",
+      "bytes": 4379
+    },
+    {
+      "path": "web/public/fonts/suse.ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/suse/SUSE[wght].ttf",
+      "sha256": "16bda691d6c69df476d8c4edd8cf2a342576d7236793548fc876e31e8ea24fd8",
+      "bytes": 220292
+    },
+    {
+      "path": "web/public/fonts/azeretmono.ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/azeretmono/AzeretMono[wght].ttf",
+      "sha256": "f13962c26c1baa864aff7768364001f9bca6e506f41b9a3037c0d6a31e2ca736",
+      "bytes": 106092
+    },
+    {
+      "path": "web/public/fonts/azeretmono-OFL.txt",
+      "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/azeretmono/OFL.txt",
+      "sha256": "2a0fd31798d131b38a9fe730a260bc9a1d85452e36cdf79e5fcaf937bf4d9f86",
+      "bytes": 4383
+    }
+  ]
+}

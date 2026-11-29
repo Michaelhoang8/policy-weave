@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "reviewer": "independent event_platform agent",
+  "reviewed_at": "2026-11-29T21:55:44.950553+00:00",
+  "scope": [
+    "Read-only source review of bounded Terraform plan masks, required fields and profile normalization",
+    "OPA guardrail projection and exact trust-action behavior",
+    "Exception resource/context/expiry binding",
+    "Immutable receipt transaction, UUID retry and optimistic revision behavior",
+    "Bounded HTTP request handling"
+  ],
+  "execution": [
+    "Pure normalize() probes only: integer 0 originally became 0.0.0.0/32 without a gap; after fix 0, False and bare IP are gaps while 10.0.0.0/24 evaluates"
+  ],
+  "findings": [
+    {
+      "issue": "Python ipaddress accepted integer/boolean CIDR coercions",
+      "status": "resolved",
+      "fix": "Require bounded literal CIDR strings including slash; independent rejection probes passed"
+    },
+    {
+      "issue": "Idle socket timeout permitted an indefinitely dripped request body",
+      "status": "resolved",
+      "fix": "read1 loop with an absolute monotonic deadline; reviewed source and owner-authored real drip regression"
+    }
+  ],
+  "remaining_findings": [],
+  "files_sha256": {
+    "weave/contract.py": "511fef23851487a2306671ad27de8769470952645321aa5b9e65101fc0a06ad1",
+    "weave/plan.py": "4028dec8512e8485a39756402eaaf24e9188d379c232fb31208147bae5b375ee",
+    "weave/evaluate.py": "970999b789acf971d0f412924d9e899d2041fa059f8a217d78a2ff6715243847",
+    "weave/store.py": "ddb138d80a17d0de027f4c65c22a8a351addaf8489232019989c7be965b7a9f6",
+    "weave/cache.py": "56a8a67dfdec433ebab74f6661039d0b6b6e1b59463db29d95dd9370e234a047",
+    "weave/server.py": "1a5f2cdc869ee74cf6ddf1c91ce6cacc38393fe1701d28893d97309e90c4db34",
+    "internal/engine/guardrails.rego": "78cc12f70a9a5fb3cc09a8184943c62209ee6dc19769796fd62366e056a6e958"
+  },
+  "limits": "No source, browser, service or live database mutation; did not run the full test suite or execute the drip test. This file is the sole review artifact written by the reviewer."
+}

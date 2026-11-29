@@ -1,0 +1,16 @@
+{
+  "source": "sources/aws-actions/README.md",
+  "source_sha256": "cf56feb59e577067974b1be9ab14372e13a0cd91cd85efb6d9d83c858e4e0572",
+  "selection": "First JSON fenced block: official GitHub OIDC trust-policy example.",
+  "original_excerpt": "fixtures/terraform/published-trust.json",
+  "derived_excerpt": "fixtures/terraform/scoped-trust.json",
+  "changes": {
+    "<AWS_ACCOUNT_ID>": "111122223333",
+    "<GITHUB_ORG>": "example-org",
+    "<ORG_ID>": "10001",
+    "<GITHUB_REPOSITORY>": "example-repo",
+    "<REPO_ID>": "20002",
+    "<GITHUB_BRANCH>": "main"
+  },
+  "scope": "Published example syntax; placeholder substitution is an authored local fixture. These are not real organization identities or cloud observations."
+}

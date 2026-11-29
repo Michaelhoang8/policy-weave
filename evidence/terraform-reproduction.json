@@ -1,0 +1,25 @@
+{
+  "status": "passed",
+  "terraform": "1.17.2",
+  "aws_provider": "6.74.0",
+  "scope": "Actual local provider planning, no apply/refresh. Placeholder credentials, IAM/STS/EC2 endpoints and planning-phase proxies forced to loopback. This is configuration evidence, not a measured network-packet counter.",
+  "plans": [
+    {
+      "name": "baseline",
+      "semantic_sha256": "98da26837ce19c5383ede6f6586fc47d47f40a5021f7f021002239519be26bcf",
+      "reproduced_raw_sha256": "a55afa743826af186af85e14aaf0ee85b2c0431d9611697d315cd0b780f2648b",
+      "retained_raw_sha256": "6ae4e033a6e561eaf5f93b62677b0715aa8be928194cefad7d7bb5cf24025610",
+      "resource_changes": 4,
+      "status": "exact except generated timestamp"
+    },
+    {
+      "name": "hardened",
+      "semantic_sha256": "a20740139ed26afa08d52ea75a107fb52f2cec2c6a6fe0da9bee2b6a411f104d",
+      "reproduced_raw_sha256": "3bc72c534a445c8cabf7615636f91f6d2a639608c638543dc20730f3258633ff",
+      "retained_raw_sha256": "db82a082f1068e6fbfc05c4433c3d2f65094d7443c3c5627312386f47437cc52",
+      "resource_changes": 3,
+      "status": "exact except generated timestamp"
+    }
+  ],
+  "script_sha256": "130845c6a549fd7ca64fc8fc49cf928c596952c4a89848f78719eb32c48f7131"
+}

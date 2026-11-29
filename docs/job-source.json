@@ -1,0 +1,22 @@
+{
+  "verified_utc": "2026-11-29T21:08:14.920539+00:00",
+  "employer": "Ubisoft",
+  "title": "Cloud Security Specialist",
+  "location": "Montreal, QC, Canada",
+  "employment": "Full-time",
+  "level": "Mid-Senior Level, as labelled by the official API; no junior qualification claim.",
+  "released_date": "2026-11-27T13:19:59.077Z",
+  "url": "https://jobs.smartrecruiters.com/Ubisoft2/744000164031149-cloud-security-specialist?oga=true",
+  "official_pdf": "https://toronto.ubisoft.com/wp-content/plugins/psl_smartrecruiters/download-job.php?identifier=744000164031149",
+  "official_api": "https://api.smartrecruiters.com/v1/companies/Ubisoft2/postings/744000164031149",
+  "api_response_sha256": "680b3430c8930b8a9983f993e2307d7f1a63515feeb9c96526b9557cb608cd78",
+  "verification": "Full official employer PDF and full official API response read on 29 November 2026. Application link resolves to the same live title/location. No application submitted; no raw copyrighted job-text archive claimed.",
+  "summary": "Develop reusable infrastructure security controls, integrate policy and IaC checks into CI, replace static credentials, automate assessment and document controls. Terraform/CloudFormation, AWS IAM/OIDC, OPA or comparable tools, scripting and cloud network boundaries are explicit requirements.",
+  "project_mapping": [
+    "Actual OPA/Rego guardrails against bounded local Terraform plan documents.",
+    "OIDC trust and credential-risk checks with explicit scope and source-path explanations.",
+    "Immutable evaluation/revision receipts, review exceptions and CI gates.",
+    "Independent failure, unknown-input and plan-difference verification."
+  ],
+  "limits": "Local educational review tooling; no cloud credentials, deployment, real tenant security posture, complete IAM authorization emulation or production rollout claims."
+}

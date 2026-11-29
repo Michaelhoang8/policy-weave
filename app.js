@@ -30,7 +30,7 @@ function lock(value) {
 }
 async function api(path, value) {
   const response = await fetch(
-    path,
+    (location.pathname.startsWith('/legacy/') ? '/legacy' : '') + path,
     value === undefined
       ? {}
       : {

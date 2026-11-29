@@ -3,3 +3,11 @@ __pycache__/
 data/
 .env
 node_modules/
+
+.runtime/
+.terraform/
+*.tfplan
+*.tfstate*
+web/node_modules/
+web/dist/
+.ruff_cache/

@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "file": "browser-receipt-2.json",
+  "download_sha256": "d74d9db3dd0d3dcd1870978183e38685af89af39b3d21e1166f58652323e28f7",
+  "revision": 2,
+  "source_fixture": "hardened",
+  "findings_independently_checked": 0,
+  "blocking": 0,
+  "review_gaps": 2,
+  "valid_exceptions": 0,
+  "sqlite_payload_and_receipt_sha256": "exact",
+  "pack_and_resource_hashes": "exact",
+  "oracle_scope": "Direct frozen Terraform JSON, independent predicates, UTC expiry arithmetic and read-only SQLite; no application evaluator imported.",
+  "script_sha256": "6a7f5b0eb3c63db3029df262560ab6005231c76d4056b19bd14a5d2783b9a425"
+}

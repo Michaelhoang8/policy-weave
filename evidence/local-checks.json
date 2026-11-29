@@ -1,0 +1,156 @@
+{
+  "checked_utc": "2026-11-29T22:04:34.194523+00:00",
+  "status": "passed",
+  "browser_scope": "Actual browser evidence is separately recorded by root CUA and hosted CI; this command does not run a browser.",
+  "checks": [
+    {
+      "name": "python-tests",
+      "command": [
+        "python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "cwd": ".",
+      "returncode": 0,
+      "seconds": 4.54,
+      "output_sha256": "13088dadc4684dad3e0b83c379f4785c18d0da938fe045f8cc5c10d541fad852",
+      "output_tail": "- [29/Nov/2026 16:04:18] \"POST /api/evaluate HTTP/1.1\" 403 -\r\n127.0.0.1 - - [29/Nov/2026 16:04:18] \"POST /api/evaluate HTTP/1.1\" 400 -\r\n127.0.0.1 - - [29/Nov/2026 16:04:18] \"POST /api/evaluate HTTP/1.1\" 400 -\r\n127.0.0.1 - - [29/Nov/2026 16:04:18] \"POST /api/evaluate HTTP/1.1\" 400 -\r\n127.0.0.1 - - [29/Nov/2026 16:04:18] \"GET /legacy/api/state HTTP/1.1\" 200 -\r\n127.0.0.1 - - [29/Nov/2026 16:04:18] \"GET /.runtime/review.sqlite HTTP/1.1\" 404 -\r\nok\r\ntest_unassessed_resource_is_visible_not_a_global_pass (test_review_service.ReviewHTTPTests.test_unassessed_resource_is_visible_not_a_global_pass) ... 127.0.0.1 - - [29/Nov/2026 16:04:19] \"POST /api/evaluate HTTP/1.1\" 200 -\r\nok\r\ntest_batch_comparison_finds_changed_decisions_and_restoration (test_store.StoreTests.test_batch_comparison_finds_changed_decisions_and_restoration) ... ok\r\ntest_concurrent_publish_has_exactly_one_winner (test_store.StoreTests.test_concurrent_publish_has_exactly_one_winner) ... ok\r\ntest_digest_detects_payload_corruption_and_canonical_order (test_store.StoreTests.test_digest_detects_payload_corruption_and_canonical_order) ... ok\r\ntest_injected_head_failure_rolls_back_revision (test_store.StoreTests.test_injected_head_failure_rolls_back_revision) ... ok\r\ntest_invalid_requests_do_not_create_revisions (test_store.StoreTests.test_invalid_requests_do_not_create_revisions) ... ok\r\ntest_revision_roundtrip_reopen_and_stale_publication (test_store.StoreTests.test_revision_roundtrip_reopen_and_stale_publication) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 37 tests in 4.334s\r\n\r\nOK\r\n"
+    },
+    {
+      "name": "go-tests",
+      "command": [
+        "go.exe",
+        "test",
+        "-count=1",
+        "./..."
+      ],
+      "cwd": ".",
+      "returncode": 0,
+      "seconds": 2.259,
+      "output_sha256": "c21b7a17fde24550e0cc7dc549466b487737376c755c4cb3d161f535549ebf7a",
+      "output_tail": "ok  \tgithub.com/Michaelhoang8/policy-weave/cmd/policy-eval\t0.134s\nok  \tgithub.com/Michaelhoang8/policy-weave/internal/engine\t0.142s\n"
+    },
+    {
+      "name": "sources",
+      "command": [
+        "python.exe",
+        "scripts/verify_sources.py"
+      ],
+      "cwd": ".",
+      "returncode": 0,
+      "seconds": 0.072,
+      "output_sha256": "648b0037d7b9fde2c8b002d4b833297523ed04afbdd6434ff0a2e997135cc70f",
+      "output_tail": "{\"status\": \"passed\", \"exact_hashed_files\": 20, \"upstream_excerpt_and_substitution\": \"independently reconstructed\"}\r\n"
+    },
+    {
+      "name": "independent-rules",
+      "command": [
+        "python.exe",
+        "scripts/verify_rules.py"
+      ],
+      "cwd": ".",
+      "returncode": 0,
+      "seconds": 7.825,
+      "output_sha256": "43d6fd2ecc63dec2b287628566de72262378fe649b0580166e03192db4dde657",
+      "output_tail": "{\"status\": \"passed\", \"scope\": \"Independent Python rule predicates versus actual OPA; controlled normalized-fact fixtures, not cloud observations or a complete IAM engine.\", \"seed\": 20261129, \"cases\": 480, \"individual_findings_compared\": 944, \"invalid_cli_cases\": 4, \"real_plan_fact_projections_independently_reconstructed\": 2, \"case_hashes_sha256\": \"31b8fb63254fbce697baf56f02ffaf696352e2a92f8e583e074a128e2ceb87e6\", \"build_source_sha256\": \"04a13829af8d778b86c9f61e9d879579d1e87dd734700319627acd79c37b6399\", \"oracle_sha256\": \"64a9aa0897b86b765e55bfe4e743c61e714e68e6f947dea0a61e5b57987610d4\", \"fixture_sha256\": \"129f598073ae802bebbdf153ba99842b051bacc22ccce048ebe87c5ff0841126\"}\r\n"
+    },
+    {
+      "name": "python-style",
+      "command": [
+        "ruff.exe",
+        "check",
+        "weave",
+        "scripts",
+        "tests/test_plan_review.py",
+        "tests/test_review_service.py",
+        "tests/test_build_contract.py"
+      ],
+      "cwd": ".",
+      "returncode": 0,
+      "seconds": 0.031,
+      "output_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "output_tail": "All checks passed!\n"
+    },
+    {
+      "name": "legacy-syntax",
+      "command": [
+        "npm.cmd",
+        "run",
+        "check"
+      ],
+      "cwd": ".",
+      "returncode": 0,
+      "seconds": 0.38,
+      "output_sha256": "762ebefa70f2b68f45b8eefcbcb159c8d4e7fe77b834f20698eddd27ad9bac9b",
+      "output_tail": "npm notice run policy-weave@1.0.0 check\nnpm notice run node --check app.js\n"
+    },
+    {
+      "name": "typescript-svelte",
+      "command": [
+        "npm.cmd",
+        "run",
+        "check"
+      ],
+      "cwd": "web",
+      "returncode": 0,
+      "seconds": 2.256,
+      "output_sha256": "529104a373a0ee314385dde96c049727777b0542d8a8134eba8800bd70d4fa31",
+      "output_tail": "npm notice run policy-weave-review@2.0.0 check\nnpm notice run svelte-check --tsconfig ./tsconfig.json\nLoading svelte-check in workspace: c:\\Projects\\The Great Wall\\outputs\\standalone-apps\\policy-weave\\web\nGetting Svelte diagnostics...\n\nsvelte-check found 0 errors and 0 warnings\n"
+    },
+    {
+      "name": "production-bundle",
+      "command": [
+        "npm.cmd",
+        "run",
+        "build"
+      ],
+      "cwd": "web",
+      "returncode": 0,
+      "seconds": 1.61,
+      "output_sha256": "32e4f2521a036b67987f2d18a09733f1ae6b4c657991c299844846e18caf0bfe",
+      "output_tail": "npm notice run policy-weave-review@2.0.0 build\nnpm notice run vite build\nvite v8.4.0 building client environment for production...\ntransforming...\n\u2713 133 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.45 kB \u2502 gzip:   0.29 kB\ndist/assets/index-Dg-kXk4m.css   16.85 kB \u2502 gzip:   4.20 kB\ndist/assets/index-Cyau_QCX.js   497.78 kB \u2502 gzip: 164.98 kB\n\n\u2713 built in 347ms\n"
+    }
+  ],
+  "source_sha256": {
+    "weave/__init__.py": "fd2083238e4c84c14920c6b52f16a5ca85cd62ccdcd5fe968590c87250508199",
+    "weave/build.py": "62447991d017cfd4ed23d87c4d28259626dd0295c67a421b2511000365ad674f",
+    "weave/cache.py": "56a8a67dfdec433ebab74f6661039d0b6b6e1b59463db29d95dd9370e234a047",
+    "weave/contract.py": "511fef23851487a2306671ad27de8769470952645321aa5b9e65101fc0a06ad1",
+    "weave/evaluate.py": "970999b789acf971d0f412924d9e899d2041fa059f8a217d78a2ff6715243847",
+    "weave/plan.py": "4028dec8512e8485a39756402eaaf24e9188d379c232fb31208147bae5b375ee",
+    "weave/server.py": "1a5f2cdc869ee74cf6ddf1c91ce6cacc38393fe1701d28893d97309e90c4db34",
+    "weave/store.py": "ddb138d80a17d0de027f4c65c22a8a351addaf8489232019989c7be965b7a9f6",
+    "internal/engine/contract.go": "7ad2d5b823d9e5ce0b21462f4e97a8cbdc8278ef66003b0831508579c0f00fa5",
+    "internal/engine/engine.go": "0a41f0fa1ed209a2777c4763b6578f42b976742cf2090f08911176c015517db0",
+    "internal/engine/engine_test.go": "c84163ff4138aacf13feab4d6bf2c1e38d7e8dc1ec7ca9909139fac7fb15f4a7",
+    "internal/engine/guardrails.rego": "78cc12f70a9a5fb3cc09a8184943c62209ee6dc19769796fd62366e056a6e958",
+    "internal/engine/network.go": "78e5f592b5826314af6c9c8c27a55b0cf8668ee8ce228d322b9f8ea45c9f7197",
+    "cmd/policy-eval/main.go": "5aed330a703cbd889f315ede89d38fe97737809aa79c0f23e546f57e35e95ae6",
+    "cmd/policy-eval/main_test.go": "224cc8559c53c4ab51a4967644d602693e8604dcb552168cc20323d1572a8213",
+    "tests/test_build_contract.py": "97efb69a5c4134b46660ad4c9553fac629924faa48c7227b09f73e5e93209267",
+    "tests/test_http.py": "7640bb1dcd7cd01033320384d443c473787b9ff5d18fac194bd38c4e7d6de746",
+    "tests/test_plan_review.py": "5901131c386c7ae404ec8def88f96bdc56e4cca118efa2afbffca23fab710e75",
+    "tests/test_policy.py": "67b647ec60b9a4e9d2c5f7ec01b4539bc5c38ee7f500482ec222e32404c3cd2f",
+    "tests/test_review_service.py": "4cbff40157cd57b83e43dc05b34724c41baeaa3fea0062de4d53516f50d53904",
+    "tests/test_store.py": "3737041ea3c67f68583100a597d5d28dff81fed83d65ebdc0127e75120ba92bb",
+    "scripts/acquire_fonts.py": "43bec84d56b02d216efc254463a130f8f85a8a218f962f58d96ee9a9f7f11051",
+    "scripts/bootstrap.py": "6c5113c5318b24d5d87b45c674a0cf7ffe2b70f5a0f449a30c10c2180a53b165",
+    "scripts/browser_checks.py": "499290cba93799fd7d4200759e7b40e8e1a527214351f23904364b43b591185a",
+    "scripts/finalize_evidence.py": "30d062d0eee19bb908025289525593d29e5a9ec83cc7bf843b71a76f5bc3aa7a",
+    "scripts/reproduce_plans.py": "130845c6a549fd7ca64fc8fc49cf928c596952c4a89848f78719eb32c48f7131",
+    "scripts/validate.py": "604f73d372695ebe1e8b52427048e5893c8e9a775ec42e136353223b4e1fdfd1",
+    "scripts/verify_browser_receipt.py": "6a7f5b0eb3c63db3029df262560ab6005231c76d4056b19bd14a5d2783b9a425",
+    "scripts/verify_rules.py": "64a9aa0897b86b765e55bfe4e743c61e714e68e6f947dea0a61e5b57987610d4",
+    "scripts/verify_sources.py": "403c8172683a30add33da5e858d07328f8c203f6073a6811624c3f09398afca3",
+    "web/src/App.svelte": "7c4b251925ad231f6b4153d09c8738f9c7a516d9418c230731839023f27e53b0",
+    "web/src/Editor.svelte": "93a01e99bf7484216410b0b4d6ad49d3eff55367c93d55e08be2c146f98a1eae",
+    "web/src/main.ts": "6572802101ef1553f9fd88e495a1792bc11f4481da074013a38e1a22b6ff3eab",
+    "web/src/style.css": "367fa0b37a3b0d396cf095e425b381ac259774a9009ddec2d6843c78773e5e29",
+    "web/src/types.ts": "43c1521098feceb2a912733ea76178d1f21e9ef56084c1d6f4a95220bf664cfa",
+    "web/src/vite-env.d.ts": "65996936fbb042915f7b74a200fcdde7e410f32a669b1ab9597cfaa4b0faddb5"
+  }
+}

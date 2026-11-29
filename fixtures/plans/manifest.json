@@ -1,0 +1,54 @@
+{
+  "label": "Actual Terraform-generated authored local fixtures; upstream trust example identified separately. No deployed AWS account or authentic security-event claim.",
+  "terraform_download": {
+    "version": "1.17.2",
+    "url": "https://releases.hashicorp.com/terraform/1.17.2/terraform_1.17.2_windows_amd64.zip",
+    "sha256": "2244b7a379ea8c4b224a2eab411b7288f41ef36316fca27ae4b51b1cf2a53024",
+    "sums_url": "https://releases.hashicorp.com/terraform/1.17.2/terraform_1.17.2_SHA256SUMS",
+    "archive_bytes": 38669356
+  },
+  "aws_provider": "6.74.0",
+  "format_version": "1.2",
+  "files": [
+    {
+      "path": "fixtures/plans/baseline.json",
+      "sha256": "6ae4e033a6e561eaf5f93b62677b0715aa8be928194cefad7d7bb5cf24025610",
+      "bytes": 7513
+    },
+    {
+      "path": "fixtures/plans/hardened.json",
+      "sha256": "db82a082f1068e6fbfc05c4433c3d2f65094d7443c3c5627312386f47437cc52",
+      "bytes": 6764
+    },
+    {
+      "path": "fixtures/terraform/main.tf",
+      "sha256": "03fd3c0385dce6a7af7c77a372ddac01e2234bc5c1dda97bdae6a46587f0b895",
+      "bytes": 2140
+    },
+    {
+      "path": "fixtures/terraform/.terraform.lock.hcl",
+      "sha256": "d1a4d3554716bcb050d61510ead1e21fa4b5b28f1e19323b2eb08b121202f0fd",
+      "bytes": 1481
+    },
+    {
+      "path": "fixtures/terraform/baseline.tfvars",
+      "sha256": "45b84c71f905a3ae6d3fcae4db869b5dc153b279e7562982784f144c48aae2f0",
+      "bytes": 17
+    },
+    {
+      "path": "fixtures/terraform/hardened.tfvars",
+      "sha256": "d61f9ed6d950d2d6d041cb8a73b9e70ab7eeeda40cf0c2ab445bcc327937a447",
+      "bytes": 16
+    },
+    {
+      "path": "fixtures/terraform/published-trust.json",
+      "sha256": "3fe5bd0b0db5a77f237ee06fef3695c6dc8548ead98460db3e53e16de888dd74",
+      "bytes": 553
+    },
+    {
+      "path": "fixtures/terraform/scoped-trust.json",
+      "sha256": "0d0506464563665ff27ff4a748548e7f6dc38191dc3eef8be81d6799ec93bdc7",
+      "bytes": 523
+    }
+  ]
+}

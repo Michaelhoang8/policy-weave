@@ -1,0 +1,74 @@
+{
+  "schema": "policy-weave-facts/v1",
+  "resources": [
+    {
+      "address": "aws_iam_policy.release",
+      "type": "aws_iam_policy",
+      "trust": [],
+      "permissions": [
+        {
+          "Action": [
+            "s3:GetObject",
+            "s3:PutObject"
+          ],
+          "Effect": "Allow",
+          "Resource": [
+            "arn:aws:s3:::policy-weave-fixture/releases/*"
+          ]
+        }
+      ],
+      "network": {}
+    },
+    {
+      "address": "aws_iam_role.release",
+      "type": "aws_iam_role",
+      "trust": [
+        {
+          "Action": "sts:AssumeRoleWithWebIdentity",
+          "Condition": {
+            "StringEquals": {
+              "token.actions.githubusercontent.com:aud": "sts.amazonaws.com",
+              "token.actions.githubusercontent.com:sub": "repo:example-org@10001/example-repo@20002:ref:refs/heads/main"
+            }
+          },
+          "Effect": "Allow",
+          "Principal": {
+            "Federated": "arn:aws:iam::111122223333:oidc-provider/token.actions.githubusercontent.com"
+          }
+        }
+      ],
+      "permissions": [],
+      "network": {}
+    },
+    {
+      "address": "aws_vpc_security_group_ingress_rule.admin",
+      "type": "aws_vpc_security_group_ingress_rule",
+      "trust": [],
+      "permissions": [],
+      "network": {
+        "cidr_ipv4": "10.42.0.0/16",
+        "ip_protocol": "tcp",
+        "from_port": 22,
+        "to_port": 22
+      }
+    }
+  ],
+  "controls": {
+    "PW-IAM-001": true,
+    "PW-OIDC-001": true,
+    "PW-OIDC-002": true,
+    "PW-IAM-002": true,
+    "PW-CRED-001": true,
+    "PW-NET-001": true
+  },
+  "scope": {
+    "audience": "sts.amazonaws.com",
+    "subjects": [
+      "repo:example-org@10001/example-repo@20002:ref:refs/heads/main"
+    ],
+    "admin_ports": [
+      22,
+      3389
+    ]
+  }
+}

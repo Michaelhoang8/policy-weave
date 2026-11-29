@@ -1,0 +1,49 @@
+{
+  "repository": "https://github.com/terraform-aws-modules/terraform-aws-iam",
+  "commit": "62153545fc113a8f1d6d3295cb919afff187433d",
+  "retrieved_utc": "2026-11-29T21:08:17.123235+00:00",
+  "files": [
+    {
+      "path": "sources/terraform-aws-modules/README.md",
+      "source_path": "README.md",
+      "url": "https://raw.githubusercontent.com/terraform-aws-modules/terraform-aws-iam/62153545fc113a8f1d6d3295cb919afff187433d/README.md",
+      "bytes": 11182,
+      "sha256": "ffb6bf066cf7af51a10596917b2dc2ae787df717c64387f795bd81028d4d668e"
+    },
+    {
+      "path": "sources/terraform-aws-modules/LICENSE",
+      "source_path": "LICENSE",
+      "url": "https://raw.githubusercontent.com/terraform-aws-modules/terraform-aws-iam/62153545fc113a8f1d6d3295cb919afff187433d/LICENSE",
+      "bytes": 10173,
+      "sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9"
+    },
+    {
+      "path": "sources/terraform-aws-modules/examples/iam-role/main.tf",
+      "source_path": "examples/iam-role/main.tf",
+      "url": "https://raw.githubusercontent.com/terraform-aws-modules/terraform-aws-iam/62153545fc113a8f1d6d3295cb919afff187433d/examples/iam-role/main.tf",
+      "bytes": 6050,
+      "sha256": "f9d0f09dfcd2286f6a5f79d00d73969dc9ec937094ed35dd24324ef949c7ab2f"
+    },
+    {
+      "path": "sources/terraform-aws-modules/examples/iam-role/versions.tf",
+      "source_path": "examples/iam-role/versions.tf",
+      "url": "https://raw.githubusercontent.com/terraform-aws-modules/terraform-aws-iam/62153545fc113a8f1d6d3295cb919afff187433d/examples/iam-role/versions.tf",
+      "bytes": 150,
+      "sha256": "edafe31dd92cf5f5c7905b389ac939eb421668964d8982d04734ae986678723d"
+    },
+    {
+      "path": "sources/terraform-aws-modules/examples/iam-oidc-provider/main.tf",
+      "source_path": "examples/iam-oidc-provider/main.tf",
+      "url": "https://raw.githubusercontent.com/terraform-aws-modules/terraform-aws-iam/62153545fc113a8f1d6d3295cb919afff187433d/examples/iam-oidc-provider/main.tf",
+      "bytes": 1372,
+      "sha256": "bbd92f680ffcc2cb077a1e2e44ad53998d763646b2caf6d403fb37b7238391de"
+    },
+    {
+      "path": "sources/terraform-aws-modules/examples/iam-policy/main.tf",
+      "source_path": "examples/iam-policy/main.tf",
+      "url": "https://raw.githubusercontent.com/terraform-aws-modules/terraform-aws-iam/62153545fc113a8f1d6d3295cb919afff187433d/examples/iam-policy/main.tf",
+      "bytes": 1496,
+      "sha256": "d12ac2be05b0360c0a2e28f7588e0d59559e213cf8434a7bf02b8ba621b83712"
+    }
+  ]
+}

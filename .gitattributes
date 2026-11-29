@@ -1,0 +1,9 @@
+* text=auto eol=lf
+sources/** -text
+sources/** whitespace=-blank-at-eol,-blank-at-eof
+web/public/fonts/** -text
+web/public/fonts/*-OFL.txt whitespace=-blank-at-eol,-blank-at-eof
+fixtures/plans/*.json -text
+docs/screenshots/* -text
+evidence/browser-*.json -text
+

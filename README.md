@@ -1,78 +1,102 @@
 # Policy Weave
 
-A local access-policy laboratory with immutable SQLite revisions, explained decisions, draft previews, and before/after request comparisons.
+A local Terraform plan-review workbench with actual **OPA/Rego**, strict unknown/sensitive-value handling, source-linked findings, scoped exceptions and immutable review receipts. The interface puts the selected policy beside its findings and compares two candidate resource projections.
 
-![Policy Weave decision desk](docs/workbench.png)
+Built around the explicit IaC, IAM/OIDC, policy automation and documentation duties in Ubisoft’s [Cloud Security Specialist](https://toronto.ubisoft.com/wp-content/plugins/psl_smartrecruiters/download-job.php?identifier=744000164031149) role, Montreal, released 27 November 2026. The official posting is labeled mid/senior; this repository demonstrates a bounded local implementation, not equivalent work experience. [Verification and mapping](docs/job-source.json).
 
-## Run
+![Actual plan review](docs/screenshots/plan-review.jpg)
 
-Requires Python 3.10+. No runtime dependencies, API keys, or external services.
+## What runs
+
+- **Actual pinned OPA 1.23.0** in a Go helper, with a fixed Rego pack and a pure built-in allowlist. No arbitrary Rego, paid API or cloud account.
+- **Real Terraform-generated examples:** Terraform 1.17.2 and AWS provider 6.74.0 plan authored HCL derived from the official AWS GitHub OIDC example. Exact source/license bytes, lockfile and original plan hashes are retained.
+- **Six controls:** wildcard trust principals, exact OIDC audience/subject claims, wildcard Allow permissions, long-lived IAM keys, and world-open administrative ingress.
+- **Explicit review gaps:** nested unknown/sensitive required fields, unsupported resource/action/provider shapes and unresolved role attachments cannot silently become a complete pass.
+- **Traceable review:** resource and context hashes, source pointers, bounded exception expiry, stale-save conflicts, UUID retry reconciliation and hash-checked immutable SQLite receipts.
+- **Preserved original project:** the deny-overrides ABAC evaluator and policy revision workflow remain at `/legacy/`, with all 16 original tests.
+
+The baseline produces **5 findings and 2 review gaps**. The tightened candidate removes all 5 findings but retains the same 2 unknown attachment gaps. This is static review of submitted candidate documents, not effective IAM authorization, a deployed cloud security assessment or an authenticated approval system.
+
+## Run locally
+
+Use Python 3.13, Go 1.27.4 and Node.js 24:
 
 ```sh
-python run.py --port 8000
+python scripts/bootstrap.py
+npm ci --prefix web
+npm --prefix web run build
+python run.py --port 8907 --db .runtime/review.sqlite3
 ```
 
-Open http://127.0.0.1:8000/. The ignored `data/policies.sqlite3` database persists revisions. Use `--db path/to/file.sqlite3` for a separate ledger. A fresh database starts with one fictional research policy; screenshots show additional revisions created during validation.
+Open `http://127.0.0.1:8907`. The server binds only loopback. Terraform is optional for regenerating the retained plans; uploaded JSON is never executed by Terraform. [Full commands and recovery](docs/RUNBOOK.md).
 
-The request and decision explanation share one view. Matching-rule checks expand beside the request, while policy editing and revision comparisons have separate navigation.
+## Executed checks
 
-## Three workflows
-
-**Evaluate:** evaluate a request against a saved revision or the unsaved draft. Inspect every rule's action, role, and attribute checks, including missing values. Export the decision with its request, revision ID, and policy digest.
-
-**Policy revisions:** edit/import policy JSON, preview it with the current request, and create a revision with a note. Publication includes the expected head revision; stale writers receive a conflict. Load an older policy into the draft and publish it to restore behavior without changing history. Refreshing the head preserves the draft, while refreshing the browser discards unsaved edits.
-
-**Compare:** compare 1–100 requests against two immutable revisions, inspect matching rules on both sides, and open any after-result in the decision desk. The changed count measures allow/deny outcome changes; matching-rule changes remain visible even when the decision is unchanged.
-
-![Policy comparison](docs/comparison.png)
-
-[Example policy](docs/example-policy.json) raises internal research clearance from 2 to 3. Against the [five example requests](docs/example-requests.json), exactly one outcome changes from allow to deny. Import the policy into a fresh ledger, publish a revision, and compare revisions 1 and 2 to reproduce this result.
-
-## Decision semantics
-
-Rules contain `id`, `effect`, `actions`, `roles`, and `conditions`. A rule matches when its action matches, at least one requested role matches (or `*` is configured), and every condition succeeds. `*` means any action/role, including a subject with no roles. Names are case-sensitive. Rule order has no effect on the decision.
-
-- Any matching `deny` takes precedence over every matching allow.
-- Otherwise, at least one matching `allow` grants the decision.
-- Otherwise, the decision is default deny.
-
-Conditions address flat `subject.attribute` or `resource.attribute` paths. `eq`, `neq`, and `in` use type-sensitive scalar equality, except numerically equal integer/float values compare equal. Booleans are not numbers. `gte` and `lte` require numeric policy values and numeric request attributes. Missing attributes fail every operator, including `neq`; explicit null is distinct from missing. There are no expressions, regular expressions, recursive paths, dynamic attribute references, or code execution.
-
-This is a local policy-design tool, not an authorization enforcement point. Request attributes and roles are supplied by the caller, not authenticated identities. No external system grants or revokes access. Keep the service on loopback; it has no user authentication or multi-user permissions.
-
-## Persistence and API
-
-`policy.py` validates and evaluates policies. `store.py` keeps immutable revision payloads and a single head pointer. `BEGIN IMMEDIATE` serializes publication, checks the expected head, and atomically inserts the revision and advances the pointer. Any failure rolls back both changes. Requests and decisions are not stored; revisions, notes, and UTC creation times are.
-
-Canonical JSON policy payloads receive SHA-256 digests, verified when loaded. These detect payload corruption but are not signatures or tamper-proof audit records: someone with database access can rewrite both the payload and digest. Revision notes/timestamps are not included in the policy digest.
-
-| Endpoint | Purpose |
-| --- | --- |
-| `GET /api/state` | Current head and newest 100 revision metadata records |
-| `GET /api/revisions/{id}` | Full immutable revision |
-| `GET /api/examples` | Fictional request suite |
-| `POST /api/revisions` | `{expected, policy, note}`; returns 201 or stale-head 409 |
-| `POST /api/preview` | `{policy, request}`; evaluate without persistence |
-| `POST /api/decide` | `{revision, request}`; explain a saved-policy decision |
-| `POST /api/compare` | `{before, after, requests}`; compare two revisions |
-
-Requests have exactly `{action, roles, subject, resource}`. Unknown fields are rejected. Errors use JSON `{error}` responses: 400 validation, 403 origin, 404 missing, 409 conflict, 413 body limit, 415 content type, 500 stored integrity failure, or 503 temporary service failure.
-
-The server binds to 127.0.0.1, validates Host/Origin headers, requires JSON for POSTs, rejects duplicate JSON keys and nonfinite constants, and serves only allowlisted static assets. Runtime databases and source files are not exposed as assets.
-
-## Bounds
-
-Policies have at most 50 rules and eight conditions per rule, with 1–20 distinct actions and roles per rule. Request roles may be empty. Each request attribute section has at most 20 fields. Scalar values are null, booleans, strings up to 120 characters, or finite numbers within ±1e9. `in` accepts 1–20 scalar choices. Policy names are at most 80 characters; notes are 1–240 trimmed characters. Databases permit 2,000 revisions, with the newest 100 shown in the UI; older revisions remain accessible by API ID. HTTP request bodies are capped at 250 KB, policy-file imports at 150 KB.
-
-## Validation
-
-Node.js 22+ is needed only for the frontend syntax check.
+- **37 Python tests** including all original tests: nested masks, null/missing/unsupported inputs, wildcard trust-action bypasses, integer CIDR coercion, scope/expiry bindings, a real request-body drip deadline, concurrent saves, immutable receipts and restart reconciliation.
+- **Go tests** exercise the actual prepared OPA query, invalid fact shapes, wildcard-principal type handling, strict JSON and cancellation.
+- An **independent Python oracle** agrees with actual OPA on **480 seeded controlled cases / 944 findings**, plus four invalid CLI inputs. It imports no application evaluator or normalizer code. [Retained report](evidence/rule-oracle.json).
+- Actual Terraform re-planning reproduces both retained JSON documents **exactly except their generated timestamp**. [Execution report](evidence/terraform-reproduction.json).
+- Source verification checks **20 exact hashed files** and independently reconstructs the upstream excerpt and every authored placeholder substitution.
+- Svelte/TypeScript checks and the production bundle build pass. Actual browser CI covers startup, comparison, exceptions, save/download, two-tab conflict, reload, mobile and the legacy workflow; hosted results are separate from the local checks.
 
 ```sh
+go test ./...
 python -m unittest discover -s tests -v
+python scripts/verify_sources.py
+python scripts/verify_rules.py --cases 480
+npm --prefix web run check
 npm run check
 ```
 
-Sixteen tests cover deny precedence, all rule permutations, missing/null distinctions, strict scalar types, boundaries, mutation isolation, 216 request combinations checked against an independent boolean oracle, durable reopening, concurrent writers, rollback after an injected head-update failure, restoration, digest corruption, stale conflicts, and HTTP validation. CI runs Python 3.11/3.13 on Ubuntu and Windows.
+## Running workflow evidence
 
-Browser checks covered explicit deny explanations, draft preview without persistence, revision publication, a one-of-five decision change, navigation from a comparison into detailed conditions, JSON downloads/imports, restoration as revision 3, and persistence after refresh. An independent Python calculation verified all ten exported before/after decisions, the failing clearance condition, and the canonical policy digest.
+These images are captures of the local application, not mockups. The screenshot manifest records hashes, dimensions and the reviewed source state.
+
+<details>
+<summary>Open the other nine running-workflow captures</summary>
+
+**OIDC source and finding trace**
+
+![OIDC source and finding trace](docs/screenshots/oidc-trace.jpg)
+
+**Unresolved role-attachment review gaps**
+
+![Unresolved role-attachment review gaps](docs/screenshots/review-gaps.jpg)
+
+**Paired resource comparison**
+
+![Paired resource comparison](docs/screenshots/comparison.jpg)
+
+**Scoped local exception**
+
+![Scoped local exception](docs/screenshots/exception.jpg)
+
+**Immutable saved receipt**
+
+![Immutable saved receipt](docs/screenshots/receipt.jpg)
+
+**Actual stale-save rejection**
+
+![Actual stale-save rejection](docs/screenshots/conflict.jpg)
+
+**Published source provenance**
+
+![Published source provenance](docs/screenshots/source.jpg)
+
+**Narrow-screen review**
+
+![Narrow-screen review](docs/screenshots/mobile.jpg)
+
+**Preserved dark ABAC laboratory**
+
+![Preserved dark ABAC laboratory](docs/screenshots/legacy.jpg)
+
+</details>
+
+The actual [browser session record](evidence/browser-session.json) describes the workflows, retained stale draft and capture context. Both native UI receipt downloads were independently reconciled against frozen plans and SQLite: [baseline with one exception](evidence/browser-oracle-1.json), [tightened candidate](evidence/browser-oracle-2.json).
+
+## Read the implementation
+
+[Evaluation contract](docs/CONTRACT.md) · [Architecture](docs/ARCHITECTURE.md) · [Source provenance and licenses](docs/PROVENANCE.md) · [Runbook](docs/RUNBOOK.md) · [Interview guide](docs/INTERVIEW.md) · [Original project documentation](docs/LEGACY.md)
+
+The source code is MIT licensed. Retained upstream material and locally bundled SUSE/Azeret Mono fonts keep their original MIT, Apache-2.0 and SIL OFL licenses. No source dataset, example organization, controlled fault or local reviewer label is presented as a real customer deployment.

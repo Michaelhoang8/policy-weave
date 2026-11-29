@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "scope": "Independent Python rule predicates versus actual OPA; controlled normalized-fact fixtures, not cloud observations or a complete IAM engine.",
+  "seed": 20261129,
+  "cases": 480,
+  "individual_findings_compared": 944,
+  "invalid_cli_cases": 4,
+  "real_plan_fact_projections_independently_reconstructed": 2,
+  "case_hashes_sha256": "31b8fb63254fbce697baf56f02ffaf696352e2a92f8e583e074a128e2ceb87e6",
+  "build_source_sha256": "04a13829af8d778b86c9f61e9d879579d1e87dd734700319627acd79c37b6399",
+  "oracle_sha256": "64a9aa0897b86b765e55bfe4e743c61e714e68e6f947dea0a61e5b57987610d4",
+  "fixture_sha256": "129f598073ae802bebbdf153ba99842b051bacc22ccce048ebe87c5ff0841126"
+}

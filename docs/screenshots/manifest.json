@@ -1,0 +1,95 @@
+{
+  "capture_method": "Actual running loopback application captured by root via CUA; no mockups or edited screenshots.",
+  "source_sha256": {
+    "web/src/App.svelte": "7c4b251925ad231f6b4153d09c8738f9c7a516d9418c230731839023f27e53b0",
+    "web/src/Editor.svelte": "93a01e99bf7484216410b0b4d6ad49d3eff55367c93d55e08be2c146f98a1eae",
+    "web/src/style.css": "367fa0b37a3b0d396cf095e425b381ac259774a9009ddec2d6843c78773e5e29",
+    "style.css": "7e890cbc6b50c139e19f83f2d2802da53fefad75858ce3e8353f299ed5230b91",
+    "app.js": "84f86505a966b6fd9e3413817d1f12b7c0b124e7d0c4413e6d41e9fc4c066f00",
+    "weave/server.py": "1a5f2cdc869ee74cf6ddf1c91ce6cacc38393fe1701d28893d97309e90c4db34",
+    "web/package-lock.json": "b9e7000c8ed04cd45bffb685231dbd616fed5a56a8cd26b76b1c96cc43129a43"
+  },
+  "files": [
+    {
+      "path": "docs/screenshots/plan-review.jpg",
+      "description": "Actual baseline plan, assessed resources, five findings and two review gaps.",
+      "bytes": 64804,
+      "sha256": "3403af2dc0f832caff3217746ed97e14624cf3b9f50f0d954154fe2755472106",
+      "width": 1265,
+      "height": 712
+    },
+    {
+      "path": "docs/screenshots/oidc-trace.jpg",
+      "description": "Selected IAM role, source projection and OIDC finding trace.",
+      "bytes": 84625,
+      "sha256": "bda1cd00f800812d01742f8617e7d7845a0a8957d1247152fa147df4da2bc94b",
+      "width": 1265,
+      "height": 712
+    },
+    {
+      "path": "docs/screenshots/review-gaps.jpg",
+      "description": "Explicit unresolved role-attachment gaps alongside evaluated source.",
+      "bytes": 84466,
+      "sha256": "530948a591059f4c98058a5571d30ed89a52196eb440ed942287698cad34b5d7",
+      "width": 1265,
+      "height": 712
+    },
+    {
+      "path": "docs/screenshots/comparison.jpg",
+      "description": "Actual paired resource projections from two OPA evaluations.",
+      "bytes": 60740,
+      "sha256": "9d5c4bb02affe99a66d9aa3b52354b99e8dc2dd67a11469baa94d061ff24eb73",
+      "width": 1265,
+      "height": 712
+    },
+    {
+      "path": "docs/screenshots/exception.jpg",
+      "description": "Explicitly labeled local workflow exception; no cloud approval.",
+      "bytes": 76842,
+      "sha256": "0ede7143559f9d8bc3ed5bb4d3790fc9675fe8c011528bead8eca95137d27883",
+      "width": 1265,
+      "height": 712
+    },
+    {
+      "path": "docs/screenshots/receipt.jpg",
+      "description": "Immutable saved historical review receipt.",
+      "bytes": 78152,
+      "sha256": "eb2db5e4128042e6ef90d2ea278e94c061b5f6bddcaa532592a65b410390836a",
+      "width": 1265,
+      "height": 712
+    },
+    {
+      "path": "docs/screenshots/conflict.jpg",
+      "description": "Actual stale second-tab save rejection with draft retained.",
+      "bytes": 81982,
+      "sha256": "1b6f84d2504cacbc98e51e82ff1a3479e44abd872c10330730db435650547539",
+      "width": 1265,
+      "height": 712
+    },
+    {
+      "path": "docs/screenshots/source.jpg",
+      "description": "Published upstream example and provenance scope.",
+      "bytes": 76166,
+      "sha256": "a3523cc5bf87fbd927600bb549d6b5e2671548eea4f8cdaa16a21f579957ca4f",
+      "width": 1265,
+      "height": 712
+    },
+    {
+      "path": "docs/screenshots/mobile.jpg",
+      "description": "Actual narrow-screen review interface.",
+      "bytes": 36613,
+      "sha256": "7bfc8c3087d370932348c16713694cfe88290a79ce3ea2969753d0663c246a8a",
+      "width": 375,
+      "height": 812
+    },
+    {
+      "path": "docs/screenshots/legacy.jpg",
+      "description": "Preserved ABAC evaluator in its dark local-font interface.",
+      "bytes": 50951,
+      "sha256": "95c3c7221b6ff3955f042e041f0af11c213c91c13bb9be36b7a2f7b377e3b437",
+      "width": 1265,
+      "height": 712
+    }
+  ],
+  "scope": "Workflow details and independently checked download are recorded separately in browser evidence. Image dimensions are decoded from the actual stored files, not assumed from requested viewport size."
+}

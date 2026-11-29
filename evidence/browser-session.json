@@ -1,0 +1,156 @@
+{
+  "schema": "policy-weave-browser-session/v1",
+  "url": "http://127.0.0.1:8907/",
+  "method": "Actual CUA-operated in-app browser. Unedited JPEG bytes, native UI downloads, and independent verification of those downloaded files.",
+  "theme": "Dark slate with locally bundled SUSE and Azeret Mono",
+  "ui_bundle": "web/dist/assets/index-Cyau_QCX.js",
+  "ui_bundle_sha256": "7870686c8e322cfd91e613f66159ee21bc3c0819e45ebb0f264f388a33e3bf26",
+  "contexts": {
+    "plan-review": "Baseline fixture evaluated with actual local OPA: four resources, five blocking findings and two review gaps.",
+    "oidc-trace": "Selected release IAM role showing wildcard audience and subject in the sanitized source projection and matching OIDC findings.",
+    "review-gaps": "Tightened fixture has zero guardrail findings and two unresolved role-attachment gaps; the UI still requires review.",
+    "comparison": "Baseline and tightened ingress projections show 0.0.0.0/0 changed to 10.42.0.0/16; port 22 remains unchanged.",
+    "exception": "A 24-hour audience exception applies only to the selected resource and control configuration; all five findings remain recorded.",
+    "receipt": "Actual immutable revision 1 receipt from the browser review.",
+    "conflict": "A stale revision-1 save is rejected after another tab saves revision 2; the draft note remains intact.",
+    "source": "Published AWS OIDC example, pinned revision and explicit authored fixture boundaries.",
+    "mobile": "Actual 390 by 844 CSS-pixel viewport; document width is 375 with no page overflow, local SUSE font loaded.",
+    "legacy": "Preserved ABAC evaluator: suspended analyst is denied even though allow rules also match."
+  },
+  "capture_files": {
+    "plan-review": {
+      "sha256": "3403af2dc0f832caff3217746ed97e14624cf3b9f50f0d954154fe2755472106",
+      "captured_at_utc": "2026-11-29T21:58:26.415271+00:00",
+      "capture": "viewport",
+      "requested_viewport": [
+        1280,
+        720
+      ]
+    },
+    "oidc-trace": {
+      "sha256": "bda1cd00f800812d01742f8617e7d7845a0a8957d1247152fa147df4da2bc94b",
+      "captured_at_utc": "2026-11-29T21:58:26.991021+00:00",
+      "capture": "viewport",
+      "requested_viewport": [
+        1280,
+        720
+      ]
+    },
+    "review-gaps": {
+      "sha256": "530948a591059f4c98058a5571d30ed89a52196eb440ed942287698cad34b5d7",
+      "captured_at_utc": "2026-11-29T22:00:07.060794+00:00",
+      "capture": "viewport",
+      "requested_viewport": [
+        1280,
+        720
+      ]
+    },
+    "comparison": {
+      "sha256": "9d5c4bb02affe99a66d9aa3b52354b99e8dc2dd67a11469baa94d061ff24eb73",
+      "captured_at_utc": "2026-11-29T21:59:32.563168+00:00",
+      "capture": "viewport",
+      "requested_viewport": [
+        1280,
+        720
+      ]
+    },
+    "exception": {
+      "sha256": "0ede7143559f9d8bc3ed5bb4d3790fc9675fe8c011528bead8eca95137d27883",
+      "captured_at_utc": "2026-11-29T21:58:58.025780+00:00",
+      "capture": "viewport",
+      "requested_viewport": [
+        1280,
+        720
+      ]
+    },
+    "receipt": {
+      "sha256": "eb2db5e4128042e6ef90d2ea278e94c061b5f6bddcaa532592a65b410390836a",
+      "captured_at_utc": "2026-11-29T21:59:11.003300+00:00",
+      "capture": "viewport",
+      "requested_viewport": [
+        1280,
+        720
+      ]
+    },
+    "conflict": {
+      "sha256": "1b6f84d2504cacbc98e51e82ff1a3479e44abd872c10330730db435650547539",
+      "captured_at_utc": "2026-11-29T22:00:15.442456+00:00",
+      "capture": "viewport",
+      "requested_viewport": [
+        1280,
+        720
+      ]
+    },
+    "source": {
+      "sha256": "a3523cc5bf87fbd927600bb549d6b5e2671548eea4f8cdaa16a21f579957ca4f",
+      "captured_at_utc": "2026-11-29T22:00:42.930799+00:00",
+      "capture": "viewport",
+      "requested_viewport": [
+        1280,
+        720
+      ]
+    },
+    "mobile": {
+      "sha256": "7bfc8c3087d370932348c16713694cfe88290a79ce3ea2969753d0663c246a8a",
+      "captured_at_utc": "2026-11-29T22:00:48.906774+00:00",
+      "capture": "viewport",
+      "requested_viewport": [
+        390,
+        844
+      ]
+    },
+    "legacy": {
+      "sha256": "95c3c7221b6ff3955f042e041f0af11c213c91c13bb9be36b7a2f7b377e3b437",
+      "captured_at_utc": "2026-11-29T22:01:06.312666+00:00",
+      "capture": "viewport",
+      "requested_viewport": [
+        1280,
+        720
+      ]
+    }
+  },
+  "receipt_checks": [
+    {
+      "status": "passed",
+      "file": "browser-receipt-1.json",
+      "download_sha256": "aa9b66952e72f19d98b6e3249019593d03b2ad5ec8c6aa7353675eaf7051d4c8",
+      "revision": 1,
+      "source_fixture": "baseline",
+      "findings_independently_checked": 5,
+      "blocking": 4,
+      "review_gaps": 2,
+      "valid_exceptions": 1,
+      "sqlite_payload_and_receipt_sha256": "exact",
+      "pack_and_resource_hashes": "exact",
+      "oracle_scope": "Direct frozen Terraform JSON, independent predicates, UTC expiry arithmetic and read-only SQLite; no application evaluator imported.",
+      "script_sha256": "6a7f5b0eb3c63db3029df262560ab6005231c76d4056b19bd14a5d2783b9a425"
+    },
+    {
+      "status": "passed",
+      "file": "browser-receipt-2.json",
+      "download_sha256": "d74d9db3dd0d3dcd1870978183e38685af89af39b3d21e1166f58652323e28f7",
+      "revision": 2,
+      "source_fixture": "hardened",
+      "findings_independently_checked": 0,
+      "blocking": 0,
+      "review_gaps": 2,
+      "valid_exceptions": 0,
+      "sqlite_payload_and_receipt_sha256": "exact",
+      "pack_and_resource_hashes": "exact",
+      "oracle_scope": "Direct frozen Terraform JSON, independent predicates, UTC expiry arithmetic and read-only SQLite; no application evaluator imported.",
+      "script_sha256": "6a7f5b0eb3c63db3029df262560ab6005231c76d4056b19bd14a5d2783b9a425"
+    }
+  ],
+  "conflict": {
+    "expected_revision": 1,
+    "concurrent_saved_revision": 2,
+    "http_status": 409,
+    "receipts_after_refresh": 2,
+    "draft_retained": "Stale baseline review prepared against revision 1; this draft should survive a concurrent save."
+  },
+  "console": {
+    "main_warnings_errors": [],
+    "legacy_warnings_errors": []
+  },
+  "limits": "Authored Terraform fixtures and placeholder identifiers. Local historical review receipts do not grant cloud access or certify effective permissions."
+}
