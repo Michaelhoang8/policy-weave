@@ -1,0 +1,29 @@
+{
+  "conclusion": "success",
+  "headSha": "5ddb4c07f86b8847f7806710cfb0807b8371dedc",
+  "jobs": [
+    {
+      "name": "browser",
+      "conclusion": "success",
+      "url": "https://github.com/Michaelhoang8/policy-weave/actions/runs/46316023045/job/141512962301",
+      "startedAt": "2026-11-29T22:07:57Z",
+      "completedAt": "2026-11-29T22:09:15Z"
+    },
+    {
+      "name": "verify (ubuntu-24.04)",
+      "conclusion": "success",
+      "url": "https://github.com/Michaelhoang8/policy-weave/actions/runs/46316023045/job/141512962548",
+      "startedAt": "2026-11-29T22:07:55Z",
+      "completedAt": "2026-11-29T22:09:21Z"
+    },
+    {
+      "name": "verify (windows-2025)",
+      "conclusion": "success",
+      "url": "https://github.com/Michaelhoang8/policy-weave/actions/runs/46316023045/job/141512962568",
+      "startedAt": "2026-11-29T22:07:54Z",
+      "completedAt": "2026-11-29T22:10:01Z"
+    }
+  ],
+  "status": "completed",
+  "url": "https://github.com/Michaelhoang8/policy-weave/actions/runs/46316023045"
+}

@@ -6,4 +6,3 @@ web/public/fonts/*-OFL.txt whitespace=-blank-at-eol,-blank-at-eof
 fixtures/plans/*.json -text
 docs/screenshots/* -text
 evidence/browser-*.json -text
-

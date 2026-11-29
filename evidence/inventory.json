@@ -3,8 +3,8 @@
   "files": [
     {
       "path": ".gitattributes",
-      "bytes": 262,
-      "sha256": "6ec76f3df208a19f3b8d3ad59088d310f82858936f85c29db3ea1bd937acf6ea"
+      "bytes": 261,
+      "sha256": "0c17364fa7eaaee9adf1070a417d2ef62409beb83df7d5ea86d617a027a14888"
     },
     {
       "path": ".github/workflows/test.yml",
@@ -172,6 +172,16 @@
       "sha256": "0eac340d44bf614040581dd62c3686575a11a1729f1dfa5d93907b6e8abd5769"
     },
     {
+      "path": "evidence/hosted-browser.json",
+      "bytes": 1271,
+      "sha256": "61a4c2481f2db1c4161f9c328a4bb0fc5f89e9c991db0db62a7c5c3618eb5755"
+    },
+    {
+      "path": "evidence/hosted-ci.json",
+      "bytes": 1019,
+      "sha256": "f5f80abc55c9ef00c51c96594989d74039f5dc0668d6beb87e28c230de860ff9"
+    },
+    {
       "path": "evidence/independent-review.json",
       "bytes": 2038,
       "sha256": "41024eda295f83afc38579e1f6af6779ed7a9c3a96d728e9c6469735ee94c8d8"
@@ -303,8 +313,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 6131,
-      "sha256": "57497ec368627fb89929a89b71a62633385210d0dae39463c86bfc577b38a70c"
+      "bytes": 6392,
+      "sha256": "a71433f9372143acba3f2408fd37e8a79b89737a95a037a922687b5fce0efed5"
     },
     {
       "path": "requirements-dev.txt",
@@ -582,6 +592,6 @@
       "sha256": "e28b03af4defb66ee445251085ba0b634599ca165b90027e81be321e0904f16d"
     }
   ],
-  "count": 116,
+  "count": 118,
   "hash_policy": "Exact local bytes. Upstream/licensed source, fonts, plans and media are byte-preserved; authored text uses LF."
 }

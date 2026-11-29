@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "checks": [
+    "Boot reaches actual five-finding OPA report without proxy-clone error; bundled SUSE loaded.",
+    "Two actual candidate evaluations expose five removed findings and preserved completeness gaps.",
+    "Scoped exception is re-evaluated by the server and leaves the finding visible.",
+    "Actual JSON download digest verified; stale second-tab save is rejected with draft retained.",
+    "Immutable history survives a real browser reload; unsaved plan drafts are intentionally not persisted.",
+    "390px layout has no document overflow; legacy redirect, native API and bundled dark font work."
+  ],
+  "runner": "46316023045",
+  "head": "5ddb4c07f86b8847f7806710cfb0807b8371dedc",
+  "scope": "Actual Chromium and local HTTP/OPA/SQLite workflow; this is not a comprehensive accessibility or production-security audit.",
+  "source_sha256": {
+    "web/src/App.svelte": "7c4b251925ad231f6b4153d09c8738f9c7a516d9418c230731839023f27e53b0",
+    "web/src/Editor.svelte": "93a01e99bf7484216410b0b4d6ad49d3eff55367c93d55e08be2c146f98a1eae",
+    "web/src/style.css": "367fa0b37a3b0d396cf095e425b381ac259774a9009ddec2d6843c78773e5e29",
+    "scripts/browser_checks.py": "499290cba93799fd7d4200759e7b40e8e1a527214351f23904364b43b591185a"
+  }
+}
