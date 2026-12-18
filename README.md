@@ -2,8 +2,6 @@
 
 A local Terraform plan-review workbench with actual **OPA/Rego**, strict unknown/sensitive-value handling, source-linked findings, scoped exceptions and immutable review receipts. The interface puts the selected policy beside its findings and compares two candidate resource projections.
 
-Built around the explicit IaC, IAM/OIDC, policy automation and documentation duties in Ubisoftâ€™s [Cloud Security Specialist](https://toronto.ubisoft.com/wp-content/plugins/psl_smartrecruiters/download-job.php?identifier=744000164031149) role, Montreal, released 27 November 2026. The official posting is labeled mid/senior; this repository demonstrates a bounded local implementation, not equivalent work experience. [Verification and mapping](docs/job-source.json).
-
 ![Actual plan review](docs/screenshots/plan-review.jpg)
 
 ## What runs
@@ -97,7 +95,7 @@ The actual [browser session record](evidence/browser-session.json) describes the
 
 ## Read the implementation
 
-[Evaluation contract](docs/CONTRACT.md) Â· [Architecture](docs/ARCHITECTURE.md) Â· [Source provenance and licenses](docs/PROVENANCE.md) Â· [Runbook](docs/RUNBOOK.md) Â· [Interview guide](docs/INTERVIEW.md) Â· [Original project documentation](docs/LEGACY.md)
+[Evaluation contract](docs/CONTRACT.md) Â· [Architecture](docs/ARCHITECTURE.md) Â· [Source provenance and licenses](docs/PROVENANCE.md) Â· [Runbook](docs/RUNBOOK.md) Â Â· [Original project documentation](docs/LEGACY.md)
 
 The source code is MIT licensed. Retained upstream material and locally bundled SUSE/Azeret Mono fonts keep their original MIT, Apache-2.0 and SIL OFL licenses. No source dataset, example organization, controlled fault or local reviewer label is presented as a real customer deployment.
 
