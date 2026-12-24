@@ -98,8 +98,8 @@
     },
     {
       "path": "docs/screenshots/manifest.json",
-      "bytes": 3910,
-      "sha256": "20621149dc99f386f1028d7297c6e9b6c9dbc4ebc3755d97ee0320cd458af6b5"
+      "bytes": 3913,
+      "sha256": "ad4c7fa26316721181092a4cc305874fa39005818230a144a239bfa84748364b"
     },
     {
       "path": "docs/screenshots/mobile.jpg",
@@ -158,8 +158,8 @@
     },
     {
       "path": "evidence/browser-session.json",
-      "bytes": 6271,
-      "sha256": "0eac340d44bf614040581dd62c3686575a11a1729f1dfa5d93907b6e8abd5769"
+      "bytes": 6265,
+      "sha256": "c683c697108441d80f9dfa3f7ee62e5a797d77ec9718b5b5502b705922f7fe4f"
     },
     {
       "path": "evidence/hosted-browser.json",
@@ -178,8 +178,8 @@
     },
     {
       "path": "evidence/local-checks.json",
-      "bytes": 9905,
-      "sha256": "413d0eb33f80a210914623a2518b59e4199ef71d00e2943831ca0e16badbd910"
+      "bytes": 9912,
+      "sha256": "39b21d219c7c98a98b93cfaf5c67230fd8c75503f0f67714050875954dfc0dcf"
     },
     {
       "path": "evidence/rule-oracle.json",
@@ -333,8 +333,8 @@
     },
     {
       "path": "scripts/finalize_evidence.py",
-      "bytes": 4042,
-      "sha256": "30d062d0eee19bb908025289525593d29e5a9ec83cc7bf843b71a76f5bc3aa7a"
+      "bytes": 4045,
+      "sha256": "1f4b364f0430ed0d18ee8e99967ff9a1010d3cc85f6319ed80fb083b06cb0738"
     },
     {
       "path": "scripts/reproduce_plans.py",
@@ -343,8 +343,8 @@
     },
     {
       "path": "scripts/validate.py",
-      "bytes": 3952,
-      "sha256": "604f73d372695ebe1e8b52427048e5893c8e9a775ec42e136353223b4e1fdfd1"
+      "bytes": 3959,
+      "sha256": "4adfc2aede713a0257e7c6dd9db7cf5c847869af301c3f61449b8fa15ef55e16"
     },
     {
       "path": "scripts/verify_browser_receipt.py",

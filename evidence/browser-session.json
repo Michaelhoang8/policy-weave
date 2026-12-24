@@ -1,7 +1,7 @@
 {
   "schema": "policy-weave-browser-session/v1",
   "url": "http://127.0.0.1:8907/",
-  "method": "Actual CUA-operated in-app browser. Unedited JPEG bytes, native UI downloads, and independent verification of those downloaded files.",
+  "method": "Actual local browser session. Unedited JPEG bytes, native UI downloads, and independent verification of those downloaded files.",
   "theme": "Dark slate with locally bundled SUSE and Azeret Mono",
   "ui_bundle": "web/dist/assets/index-Cyau_QCX.js",
   "ui_bundle_sha256": "7870686c8e322cfd91e613f66159ee21bc3c0819e45ebb0f264f388a33e3bf26",

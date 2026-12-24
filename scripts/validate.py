@@ -93,7 +93,7 @@ def main():
         if len(results) == len(checks)
         and all(item["returncode"] == 0 for item in results)
         else "failed",
-        "browser_scope": "Actual browser evidence is separately recorded by root CUA and hosted CI; this command does not run a browser.",
+        "browser_scope": "Actual browser evidence is separately recorded in a local browser and hosted CI; this command does not run a browser.",
         "checks": results,
         "source_sha256": hashes,
     }

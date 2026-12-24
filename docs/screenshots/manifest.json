@@ -1,5 +1,5 @@
 {
-  "capture_method": "Actual running loopback application captured by root via CUA; no mockups or edited screenshots.",
+  "capture_method": "Actual running loopback application captured in a local browser; no mockups or edited screenshots.",
   "source_sha256": {
     "web/src/App.svelte": "7c4b251925ad231f6b4153d09c8738f9c7a516d9418c230731839023f27e53b0",
     "web/src/Editor.svelte": "93a01e99bf7484216410b0b4d6ad49d3eff55367c93d55e08be2c146f98a1eae",

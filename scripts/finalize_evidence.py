@@ -52,7 +52,7 @@ def main():
         ]
     }
     manifest = {
-        "capture_method": "Actual running loopback application captured by root via CUA; no mockups or edited screenshots.",
+        "capture_method": "Actual running loopback application captured in a local browser; no mockups or edited screenshots.",
         "source_sha256": source,
         "files": screenshots,
         "scope": "Workflow details and independently checked download are recorded separately in browser evidence. Image dimensions are decoded from the actual stored files, not assumed from requested viewport size.",

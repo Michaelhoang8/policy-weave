@@ -1,7 +1,7 @@
 {
   "checked_utc": "2026-11-29T22:04:34.194523+00:00",
   "status": "passed",
-  "browser_scope": "Actual browser evidence is separately recorded by root CUA and hosted CI; this command does not run a browser.",
+  "browser_scope": "Actual browser evidence is separately recorded in a local browser and hosted CI; this command does not run a browser.",
   "checks": [
     {
       "name": "python-tests",
@@ -140,9 +140,9 @@
     "scripts/acquire_fonts.py": "43bec84d56b02d216efc254463a130f8f85a8a218f962f58d96ee9a9f7f11051",
     "scripts/bootstrap.py": "6c5113c5318b24d5d87b45c674a0cf7ffe2b70f5a0f449a30c10c2180a53b165",
     "scripts/browser_checks.py": "499290cba93799fd7d4200759e7b40e8e1a527214351f23904364b43b591185a",
-    "scripts/finalize_evidence.py": "30d062d0eee19bb908025289525593d29e5a9ec83cc7bf843b71a76f5bc3aa7a",
+    "scripts/finalize_evidence.py": "1f4b364f0430ed0d18ee8e99967ff9a1010d3cc85f6319ed80fb083b06cb0738",
     "scripts/reproduce_plans.py": "130845c6a549fd7ca64fc8fc49cf928c596952c4a89848f78719eb32c48f7131",
-    "scripts/validate.py": "604f73d372695ebe1e8b52427048e5893c8e9a775ec42e136353223b4e1fdfd1",
+    "scripts/validate.py": "4adfc2aede713a0257e7c6dd9db7cf5c847869af301c3f61449b8fa15ef55e16",
     "scripts/verify_browser_receipt.py": "6a7f5b0eb3c63db3029df262560ab6005231c76d4056b19bd14a5d2783b9a425",
     "scripts/verify_rules.py": "64a9aa0897b86b765e55bfe4e743c61e714e68e6f947dea0a61e5b57987610d4",
     "scripts/verify_sources.py": "403c8172683a30add33da5e858d07328f8c203f6073a6811624c3f09398afca3",
