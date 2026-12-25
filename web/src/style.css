@@ -1257,3 +1257,13 @@ p {
     width: 100%;
   }
 }
+.footer-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ice);
+  text-decoration: underline;
+}
+.footer-link:hover {
+  background: none;
+}

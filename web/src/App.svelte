@@ -834,11 +834,7 @@
   {/if}
 </main>
 <footer class="app-footer">
-  <span>Local review only</span><span>Plan JSON → bounded facts → OPA → immutable receipt</span><a
-    href="https://toronto.ubisoft.com/wp-content/plugins/psl_smartrecruiters/download-job.php?identifier=744000164031149"
-    target="_blank"
-    rel="noreferrer"
-  >
-    Role reference
-  </a>
+  <span>Runs on this computer only</span><span>
+    Terraform plan → checked facts → OPA rules → saved receipt
+  </span><button class="footer-link" onclick={() => (tab = 'source')}>Where the example comes from</button>
 </footer>
