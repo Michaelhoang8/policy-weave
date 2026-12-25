@@ -4,7 +4,6 @@
 
 A local access-policy laboratory with immutable SQLite revisions, explained decisions, draft previews, and before/after request comparisons.
 
-[Policy Weave decision desk](workbench.png)
 
 ## Run
 

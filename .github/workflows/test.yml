@@ -61,7 +61,6 @@ jobs:
       - run: npm --prefix web run build
       - run: python -m playwright install --with-deps chromium
       - run: python scripts/browser_checks.py
-      - run: for f in plan-review comparison; do echo "IMG $f"; base64 -w 0 evidence/browser-ci/$f.jpg; echo; done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
