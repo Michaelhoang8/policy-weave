@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Did you lock the cloud?</title>
+<style>
+@font-face{font-family:Street;src:url(data:font/woff2;base64,@@FONT@@) format("woff2");font-weight:300 700}
+:root{--sky:#b9e3f4;--ink:#1c2548;--road:#38446a;--kerb:#d4dcec;--paper:#f3f8fd;--bad:#c22a1c;--good:#0a6e58}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:420 1.12rem/1.5 Street,sans-serif}
+h1,h2,h3{margin:0;font-weight:640;line-height:1.02;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(3rem,8vw,7rem)}
+h2{font-size:clamp(2rem,4.4vw,3.5rem)}
+h3{font-size:clamp(1.6rem,3vw,2.3rem)}
+p{margin:.7rem 0;max-width:60ch;text-wrap:pretty}
+.street{background:linear-gradient(var(--sky) 0,#e2f4fb 70%);padding-top:clamp(24px,4vw,54px);overflow:hidden}
+.in{max-width:1380px;margin:auto;padding:0 clamp(16px,4vw,44px)}
+.street p{font-size:1.25rem;max-width:46ch}
+.row{display:grid;grid-template-columns:repeat(6,1fr);margin-top:clamp(20px,3vw,40px);align-items:end}
+.house{all:unset;box-sizing:border-box;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:end;background:var(--wall);height:var(--tall);cursor:pointer;text-align:center;border-inline:3px solid rgba(28,37,72,.14)}
+.house:before{content:"";position:absolute;inset:-26px -3px auto;height:26px;background:var(--ink);clip-path:polygon(0 100%,9% 0,91% 0,100% 100%)}
+.house:focus-visible{outline:5px solid var(--ink);outline-offset:-9px}
+.pane{position:absolute;top:26px;width:44%;aspect-ratio:1/.9;background:repeating-linear-gradient(90deg,#fff 0 4px,transparent 4px 50%),linear-gradient(#fff 0 4px,transparent 4px calc(50% - 2px),#fff calc(50% - 2px) calc(50% + 2px),transparent calc(50% + 2px)),#dff1fa;border:6px solid #fff}
+.frame{position:relative;width:min(56%,118px);height:200px;background:#ffd55a;border:7px solid #fff;border-bottom:0;perspective:620px}
+.frame:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 60% 40%,#fff6c9,#ffc93c 75%)}
+.door{position:absolute;inset:0;background:var(--door);transform-origin:left;transition:transform .6s cubic-bezier(.3,1.3,.5,1);display:block}
+.door:before{content:"";position:absolute;inset:9% 14% 52%;border:4px solid rgba(255,255,255,.42)}
+.door:after{content:"";position:absolute;right:9%;top:52%;width:13px;height:13px;border-radius:50%;background:#ffd55a}
+.open .door{transform:rotateY(-62deg)}
+.glow{position:absolute;bottom:-34px;left:22%;width:66%;height:34px;background:linear-gradient(#ffd55a,rgba(255,213,90,0));clip-path:polygon(16% 0,84% 0,100% 100%,0 100%);opacity:0;transition:opacity .4s;z-index:1}
+.open .glow{opacity:1}
+.kerb{height:34px;background:var(--kerb)}
+.signs{display:grid;grid-template-columns:repeat(6,1fr);background:var(--road);color:#fff;padding:14px 0 18px}
+.sign{text-align:center;font-weight:560;line-height:1.2;padding:0 6px}
+.sign small{display:block;font-size:1rem;font-weight:420;margin-top:2px}
+.sign[data-on="1"]{box-shadow:inset 0 5px #ffd55a;margin-top:-14px;padding-top:14px}
+.panel{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,64px);padding:clamp(28px,4vw,54px) 0}
+.panel p{font-size:1.2rem}
+pre{margin:0 0 12px;padding:16px 18px;font:500 1rem/1.55 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#fff;border-left:9px solid var(--c)}
+pre b{display:block;font:640 1.05rem/1.3 Street;color:var(--c);margin-bottom:5px}
+button.go,label.go{display:inline-flex;align-items:center;justify-content:center;font:620 1.12rem/1.2 Street;min-height:54px;padding:12px 26px;border:0;border-radius:30px;background:var(--ink);color:#fff;cursor:pointer}
+button.go:hover,label.go:hover{background:var(--good)}
+button.plain{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 3px var(--ink)}
+button.plain:hover{color:#fff;box-shadow:none}
+:focus-visible,label.go:focus-within{outline:4px solid #e5542d;outline-offset:3px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.own{background:#ffd55a;padding:clamp(36px,5vw,70px) 0}
+.own .btns{align-items:center}
+.own input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
+.fields{display:grid;grid-template-columns:2fr 1fr;gap:16px;max-width:860px;margin-top:20px}
+.fields label{font-weight:600}
+.fields input{width:100%;font:500 1.05rem/1.3 ui-monospace,Consolas,monospace;min-height:50px;padding:10px 14px;border:3px solid var(--ink);background:#fff;color:var(--ink);margin-top:4px}
+#found{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:8px;max-width:980px}
+#found li{background:#fff;padding:13px 18px;border-left:9px solid var(--c);overflow-wrap:anywhere}
+#found b{display:block;font-weight:640}
+.pipe{padding:clamp(36px,5vw,70px) 0}
+.pipe pre{--c:var(--ink);max-width:920px;margin-top:18px}
+footer{background:var(--road);color:#fff;padding:30px 0 44px;font-size:1.02rem}
+footer a{color:inherit}
+@media(max-width:820px){.row,.signs{grid-template-columns:repeat(3,1fr)}.house{height:250px!important}.house:before{height:18px;top:-18px}.pane{display:none}.frame{height:150px;width:62%}.row{gap:0;row-gap:0}.signs{display:none}.kerb{height:20px}.tagm{display:block!important}.panel{grid-template-columns:1fr}.fields{grid-template-columns:1fr}.house{padding-top:14px}}
+.tagm{display:none;position:absolute;top:26px;left:4px;right:4px;font-weight:600;font-size:1rem;line-height:1.1;color:var(--say)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<div class="street"><div class="in">
+<h1 id="title">Did you lock the cloud?</h1>
+<p id="intro" aria-live="polite"></p>
+<div class="row" id="row"></div></div><div class="kerb"></div></div>
+<div style="background:var(--road)"><div class="in"><div class="signs" id="signs"></div></div></div>
+<main>
+<div class="in"><div class="panel" id="panel" aria-live="polite"></div></div>
+<section class="own"><div class="in">
+<h2>Check your own street</h2>
+<p>Open a Terraform plan and the same six checks run on it. The file never leaves your computer.</p>
+<div class="fields"><label>Who may deploy from GitHub<input id="subject" spellcheck="false"></label><label>Login ports to guard<input id="ports" value="22, 3389" inputmode="numeric"></label></div>
+<div class="btns"><label class="go">Open a plan<input type="file" id="file" accept=".json,application/json"></label><button class="go plain" id="back" hidden>Back to the example</button><span id="msg" role="status"></span></div>
+<ul id="found"></ul>
+</div></section>
+<section class="pipe"><div class="in">
+<h2>Or never leave one open again</h2>
+<p>The same checks run from a terminal. This stops a deploy when a door is open.</p>
+<pre id="yaml">- run: terraform show -json plan.out > plan.json
+- run: node doors/check.js plan.json --subject repo:me/app:ref:refs/heads/main</pre>
+<button class="go plain" id="copy">Copy</button>
+</div></section>
+</main>
+<footer><div class="in"><p>The example plan was made by real Terraform from AWS’s published GitHub sign-in example, with made-up account numbers. Six checks on five kinds of resource can’t prove an account is safe. Anything the page can’t read is listed as not checked.</p></div></footer>
+<script type="module">
+const START=@@PLAN@@;
+@@CODE@@
+</script>
+</html>

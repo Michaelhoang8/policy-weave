@@ -14,7 +14,7 @@
     notice = $state('Opening the local evaluator…');
   let plan = $state(''),
     rightPlan = $state(''),
-    label = $state('Baseline fixture');
+    label = $state('Risky example');
   let controls = $state<Record<string, boolean>>({}),
     scope = $state<Scope>({ audience: '', subjects: [], admin_ports: [] });
   let subjectText = $state(''),
@@ -72,7 +72,7 @@
     ({
       blocked: 'Blocking findings',
       'review-required': 'Review required',
-      'clear-under-profile': 'Clear under profile',
+      'clear-under-profile': 'Nothing found',
       'accepted-with-exceptions': 'Exceptions recorded',
     })[value] ?? value;
   function jsonText(value: unknown) {
@@ -149,7 +149,7 @@
   async function loadExample(name: string) {
     const next = await api('/api/examples/' + name);
     plan = next.plan;
-    label = name === 'baseline' ? 'Baseline fixture' : 'Tightened fixture';
+    label = name === 'baseline' ? 'Risky example' : 'Fixed example';
     exceptions = [];
     editing = false;
     changed();
@@ -248,7 +248,7 @@
   });
 </script>
 
-<svelte:head><title>Policy Weave · plan review</title></svelte:head>
+<svelte:head><title>Policy Weave</title></svelte:head>
 <a class="skip" href="#workspace">Skip to review</a>
 <header class="masthead">
   <a class="brand" href="/" aria-label="Policy Weave home">
@@ -258,7 +258,7 @@
         cy="7"
         r="4"
       />
-    </svg><span>Policy Weave<small>Infrastructure review</small></span>
+    </svg><span>Policy Weave<small>Checks cloud changes before they go live</small></span>
   </a>
   <nav aria-label="Workspace sections">
     {#each [['candidate', 'Plan review'], ['compare', 'Compare'], ['controls', 'Controls'], ['receipts', 'Receipts'], ['source', 'Sources']] as item}<button
@@ -269,10 +269,10 @@
         {item[1]}
       </button>{/each}
   </nav>
-  <a class="legacy" href="/legacy/">ABAC laboratory</a>
+  <a class="legacy" href="/legacy/">Older access lab</a>
 </header>
 <div class="connection">
-  <span class="live-dot"></span><span>Local OPA {report?.engine.version ?? '1.23.0'}</span><span
+  <span class="live-dot"></span><span>Open Policy Agent {report?.engine.version ?? '1.23.0'}</span><span
     class="divider"
   >
     /
@@ -287,17 +287,16 @@
   {#if tab === 'candidate'}
     <section class="toolbar" aria-label="Plan controls">
       <div>
-        <span class="eyebrow">Candidate</span>
         <h1>{label}</h1>
       </div>
       <div class="actions">
         <button disabled={busy || !meta} onclick={() => task(() => loadExample('baseline'))}>
-          Baseline
+          Risky example
         </button><button
           disabled={busy || !meta}
           onclick={() => task(() => loadExample('hardened'))}
         >
-          Tightened
+          Fixed example
         </button><label class="upload" class:disabled={busy || !meta}>
           Open plan<input
             aria-label="Open Terraform plan"
@@ -381,15 +380,15 @@
               </span>
             </button>{/each}
           <div class="rail-scope">
-            <strong>Static guardrails</strong>
-            <p>Candidate state only. No cloud connection or effective-permission decision.</p>
+            <strong>What this doesn’t do</strong>
+            <p>It reads the plan only. It never connects to a cloud account or decides what someone can really do there.</p>
           </div>
         </aside>
         <section class="source-pane" aria-label="Selected source">
           <div class="pane-heading">
             <div>
               <span class="eyebrow">
-                {editing ? 'Submitted plan' : 'Sanitized source projection'}
+                {editing ? 'Submitted plan' : 'What the plan says'}
               </span>
               <h2>
                 {editing
@@ -513,7 +512,6 @@
   {:else if tab === 'compare'}
     <section class="toolbar">
       <div>
-        <span class="eyebrow">Two candidates</span>
         <h1>Plan comparison</h1>
       </div>
       <div class="actions">
@@ -634,7 +632,6 @@
   {:else if tab === 'controls'}
     <section class="toolbar">
       <div>
-        <span class="eyebrow">Fixed Rego pack</span>
         <h1>Controls & scope</h1>
       </div>
       <button
@@ -719,7 +716,6 @@
   {:else if tab === 'receipts'}
     <section class="toolbar">
       <div>
-        <span class="eyebrow">Immutable local records</span>
         <h1>Review receipts</h1>
       </div>
       <button disabled={busy} onclick={() => task(refreshHistory)}>Refresh history</button>
@@ -775,7 +771,6 @@
   {:else}
     <section class="toolbar">
       <div>
-        <span class="eyebrow">Published source & authored fixtures</span>
         <h1>Source provenance</h1>
       </div>
       <a

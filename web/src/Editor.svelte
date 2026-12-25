@@ -3,7 +3,6 @@
   import { EditorView, basicSetup } from 'codemirror';
   import { EditorState, Compartment } from '@codemirror/state';
   import { json } from '@codemirror/lang-json';
-  import { oneDark } from '@codemirror/theme-one-dark';
   let {
     value,
     readonly = false,
@@ -26,7 +25,6 @@
         extensions: [
           basicSetup,
           json(),
-          oneDark,
           access.of(EditorState.readOnly.of(readonly)),
           EditorView.contentAttributes.of({ 'aria-label': label }),
           EditorView.lineWrapping,
@@ -34,20 +32,20 @@
             if (update.docChanged) onchange(update.state.doc.toString());
           }),
           EditorView.theme({
-            '&': { height: '100%', backgroundColor: '#111b27', fontSize: '14px' },
+            '&': { height: '100%', backgroundColor: '#ffffff', fontSize: '14px' },
             '.cm-scroller': {
               overflow: 'auto',
               fontFamily: 'Azeret Mono, monospace',
               lineHeight: '1.75',
             },
             '.cm-gutters': {
-              backgroundColor: '#111b27',
-              color: '#71869e',
-              borderRight: '1px solid #26394d',
+              backgroundColor: '#ffffff',
+              color: '#5b678c',
+              borderRight: '1px solid #d4dcec',
             },
             '.cm-content': { padding: '18px 0' },
             '.cm-line': { padding: '0 18px' },
-            '&.cm-focused': { outline: '2px solid #9edcf1', outlineOffset: '-2px' },
+            '&.cm-focused': { outline: '2px solid #1c2548', outlineOffset: '-2px' },
           }),
         ],
       }),

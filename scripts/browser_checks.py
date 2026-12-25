@@ -71,6 +71,12 @@ def main():
                     assert not errors, errors
                     page.evaluate("document.fonts.ready")
                     assert page.evaluate("document.fonts.check('16px SUSE')")
+                    page.locator(".resource").filter(has_text="iam_role").click()
+                    page.set_viewport_size({"width": 1360, "height": 850})
+                    page.screenshot(
+                        path=str(evidence / "plan-review.jpg"), type="jpeg", quality=78
+                    )
+                    page.set_viewport_size({"width": 1440, "height": 1000})
                     checks.append(
                         "Boot reaches actual five-finding OPA report without proxy-clone error; bundled SUSE loaded."
                     )
@@ -89,6 +95,9 @@ def main():
                     )
                     expect(page.locator(".compare-editors")).to_contain_text(
                         "StringEquals"
+                    )
+                    page.screenshot(
+                        path=str(evidence / "comparison.jpg"), type="jpeg", quality=78
                     )
                     checks.append(
                         "Two actual candidate evaluations expose five removed findings and preserved completeness gaps."

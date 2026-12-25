@@ -1,19 +1,52 @@
 # Policy Weave
 
-A local Terraform plan-review workbench with actual **OPA/Rego**, strict unknown/sensitive-value handling, source-linked findings, scoped exceptions and immutable review receipts. The interface puts the selected policy beside its findings and compares two candidate resource projections.
+**Did you lock the cloud?** Companies describe their cloud setup in code, and one careless line can let anyone in. Policy Weave reads that code before it goes live and says which doors are open, who could walk through them, and how to lock them.
 
-![Actual plan review](docs/screenshots/plan-review.jpg)
+![A street of six doors. Five are open. Each one is locked in turn and the light goes out.](docs/screenshots/doors.webp)
 
-## What runs
+Open [`doors/index.html`](doors/index.html) in a browser. Click an open door, read what went wrong, lock it, then try your own Terraform plan. Nothing is uploaded.
 
-- **Actual pinned OPA 1.23.0** in a Go helper, with a fixed Rego pack and a pure built-in allowlist. No arbitrary Rego, paid API or cloud account.
-- **Real Terraform-generated examples:** Terraform 1.17.2 and AWS provider 6.74.0 plan authored HCL derived from the official AWS GitHub OIDC example. Exact source/license bytes, lockfile and original plan hashes are retained.
-- **Six controls:** wildcard trust principals, exact OIDC audience/subject claims, wildcard Allow permissions, long-lived IAM keys, and world-open administrative ingress.
-- **Explicit review gaps:** nested unknown/sensitive required fields, unsupported resource/action/provider shapes and unresolved role attachments cannot silently become a complete pass.
-- **Traceable review:** resource and context hashes, source pointers, bounded exception expiry, stale-save conflicts, UUID retry reconciliation and hash-checked immutable SQLite receipts.
-- **Preserved original project:** the deny-overrides ABAC evaluator and policy revision workflow remain at `/legacy/`, with all 16 original tests.
+| Door | What leaves it open |
+| --- | --- |
+| Front door | Any AWS account in the world may take on the role |
+| Side entrance | GitHub sign-in passes aren't checked for who they were made for |
+| Delivery door | Any project in the company can deploy, not just the right one |
+| Store room | A tool that uploads files can also read or delete all of them |
+| Key under the mat | A permanent password that never expires |
+| Garden gate | Remote login is open to the whole internet |
 
-The baseline produces **5 findings and 2 review gaps**. The tightened candidate removes all 5 findings but retains the same 2 unknown attachment gaps. This is static review of submitted candidate documents, not effective IAM authorization, a deployed cloud security assessment or an authenticated approval system.
+**Stop a bad change in a pipeline.** The same checks run in a terminal and exit with an error if a door is open:
+
+```sh
+terraform show -json plan.out > plan.json
+node doors/check.js plan.json --subject repo:me/app:ref:refs/heads/main
+```
+
+## The review desk
+
+The full app is for teams that need a record of who approved what. It runs the same six rules in **Open Policy Agent**, the engine many companies use for this, and keeps a tamper-evident receipt of every review.
+
+![The review desk showing a risky plan, the lines that cause trouble and what to fix](docs/screenshots/plan-review.jpg)
+
+- **Compare two plans.** See which problems a fix removes and which are still there.
+- **Allow an exception, but not forever.** It covers one rule on one resource and expires within a week.
+- **Two people can't overwrite each other.** A second save on an outdated review is refused, and the draft is kept.
+- **It admits what it can't see.** Values Terraform won't know until it runs are listed as gaps, so they never count as a pass.
+
+<details>
+<summary>How it is built and checked</summary>
+
+- **Rules:** a fixed Rego pack run by OPA 1.23.0 inside a small Go program. No custom Rego, paid service or cloud account.
+- **Examples:** Terraform 1.17.2 and AWS provider 6.74.0 made both plans from AWS's published GitHub sign-in example, with made-up account numbers. The exact source files and hashes are kept.
+- **Result:** the risky plan has 5 findings and 2 gaps. The fixed plan has 0 findings and the same 2 gaps.
+- **Independent check:** a separate Python version of the rules agrees with OPA on 480 generated cases (944 findings). The page's JavaScript agrees with that Python version too, and its plan reader agrees with the app's on hundreds of damaged plans.
+- **Tests:** 41 Python tests, Go tests for the engine, and a real browser run through every step, on Linux and Windows.
+- **Receipts:** stored in SQLite, checked by hash, and never edited.
+- An earlier project on access rules is still available at `/legacy/`.
+
+This reads a plan. It doesn't connect to a cloud account, and six rules on five kinds of resource can't prove that an account is safe.
+
+</details>
 
 ## Run locally
 
